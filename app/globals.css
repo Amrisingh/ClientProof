@@ -118,6 +118,10 @@
   }
   body {
     @apply bg-background text-foreground;
+    @apply  !min-w-full;
+  }
+  html {
+    @apply overflow-x-hidden;
   }
 }
 
@@ -146,3 +150,5 @@
   backdrop-filter: blur(20px);
   border: 1px solid rgba(139, 92, 246, 0.2);
 }
+
+

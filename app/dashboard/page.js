@@ -20,19 +20,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { 
   Plus, 
   FileText, 
   Copy, 
   Edit, 
   Trash2, 
-  MoreVertical,
   CheckCircle,
   Clock,
   Loader2
@@ -49,7 +42,8 @@ export default function Dashboard() {
   const [formData, setFormData] = useState({
     clientName: '',
     projectName: '',
-    clientEmail: ''
+    clientEmail: '',
+    status: 'active'
   });
 
   const stats = [
@@ -107,7 +101,7 @@ export default function Dashboard() {
       if (response.ok) {
         const newProject = await response.json();
         setProjects([newProject, ...projects]);
-        setFormData({ clientName: '', projectName: '', clientEmail: '' });
+        setFormData({ clientName: '', projectName: '', clientEmail: '', status: 'active' });
         setIsDialogOpen(false);
         toast.success('Project created successfully!');
       } else {
@@ -125,7 +119,8 @@ export default function Dashboard() {
     setFormData({
       clientName: project.clientName,
       projectName: project.projectName,
-      clientEmail: project.clientEmail || ''
+      clientEmail: project.clientEmail || '',
+      status: project.status
     });
     setIsEditDialogOpen(true);
   };
@@ -149,7 +144,7 @@ export default function Dashboard() {
       if (response.ok) {
         const updatedProject = await response.json();
         setProjects(projects.map(p => p._id === updatedProject._id ? updatedProject : p));
-        setFormData({ clientName: '', projectName: '', clientEmail: '' });
+        setFormData({ clientName: '', projectName: '', clientEmail: '', status: 'active' });
         setIsEditDialogOpen(false);
         setEditingProject(null);
         toast.success('Project updated successfully!');
@@ -231,7 +226,7 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-900">
+    <div className="min-h-screen bg-gray-900 ">
       <Toaster position="top-right" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
@@ -253,7 +248,7 @@ export default function Dashboard() {
                   <span className="sm:hidden">New</span>
                 </Button>
               </DialogTrigger>
-              <DialogContent className="bg-gray-800 border-gray-600">
+              <DialogContent className="bg-gray-800 border-gray-600 max-w-md w-[95vw] sm:w-full" showCloseButton={false}>
                 <DialogHeader>
                   <DialogTitle className="text-white text-lg sm:text-xl">Create New Project</DialogTitle>
                 </DialogHeader>
@@ -316,7 +311,7 @@ export default function Dashboard() {
 
             {/* Edit Dialog */}
             <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
-              <DialogContent className="bg-gray-800 border-gray-600">
+              <DialogContent className="bg-gray-800 border-gray-600 max-w-md w-[95vw] sm:w-full" showCloseButton={false}>
                 <DialogHeader>
                   <DialogTitle className="text-white text-lg sm:text-xl">Edit Project</DialogTitle>
                 </DialogHeader>
@@ -356,6 +351,47 @@ export default function Dashboard() {
                       onChange={(e) => setFormData({...formData, clientEmail: e.target.value})}
                       className="bg-gray-800/50 border-gray-600 text-white text-sm sm:text-base"
                     />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="editStatus" className="text-white text-sm sm:text-base">
+                      Status
+                    </Label>
+                    <Select
+                      value={formData.status}
+                      onValueChange={(value) => setFormData({...formData, status: value})}
+                    >
+                      <SelectTrigger className="bg-gray-800/50 border-gray-600 text-white text-sm sm:text-base">
+                        <SelectValue>
+                          <div className="flex items-center space-x-2">
+                            {formData.status === 'active' ? (
+                              <>
+                                <Clock className="w-4 h-4 text-blue-500" />
+                                <span>Active</span>
+                              </>
+                            ) : (
+                              <>
+                                <CheckCircle className="w-4 h-4 text-green-500" />
+                                <span>Completed</span>
+                              </>
+                            )}
+                          </div>
+                        </SelectValue>
+                      </SelectTrigger>
+                      <SelectContent className="bg-gray-800 border-gray-600">
+                        <SelectItem value="active" className="text-white hover:bg-gray-700">
+                          <div className="flex items-center space-x-2">
+                            <Clock className="w-4 h-4 text-blue-500" />
+                            <span>Active</span>
+                          </div>
+                        </SelectItem>
+                        <SelectItem value="completed" className="text-white hover:bg-gray-700">
+                          <div className="flex items-center space-x-2">
+                            <CheckCircle className="w-4 h-4 text-green-500" />
+                            <span>Completed</span>
+                          </div>
+                        </SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
                   <div className="flex flex-col sm:flex-row justify-end space-y-2 sm:space-y-0 sm:space-x-2 pt-3 sm:pt-4">
                     <Button 
@@ -426,59 +462,46 @@ export default function Dashboard() {
             {projects.map((project) => (
               <Card key={project._id} className="bg-gray-800/30 border-gray-600 backdrop-blur-sm transition-all duration-300 hover:bg-gray-800/50 hover:shadow-lg">
                 <CardHeader className="pb-2 sm:pb-3">
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="text-white text-base sm:text-lg truncate pr-2">{project.projectName}</CardTitle>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0 text-gray-400 hover:text-white">
-                          <MoreVertical className="h-4 w-4" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent className="bg-gray-800 border-gray-600">
-                        <DropdownMenuItem 
-                          className="text-gray-300 hover:text-white"
-                          onClick={() => handleEdit(project)}
-                        >
-                          <Edit className="mr-2 h-4 w-4" />
-                          Edit
-                        </DropdownMenuItem>
-                        <DropdownMenuItem 
-                          className="text-red-400 hover:text-red-300"
-                          onClick={() => handleDelete(project._id)}
-                        >
-                          <Trash2 className="mr-2 h-4 w-4" />
-                          Delete
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1 min-w-0">
+                      <CardTitle className="text-white text-base sm:text-lg truncate">{project.projectName}</CardTitle>
+                      <p className="text-gray-400 text-sm sm:text-base truncate">{project.clientName}</p>
+                    </div>
+                    <div className="flex items-center space-x-1 ml-2 flex-shrink-0">
+                      <Button
+                        onClick={() => handleEdit(project)}
+                        size="sm"
+                        className="bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 p-1.5 h-7 w-7"
+                      >
+                        <Edit className="w-3 h-3" />
+                      </Button>
+                      <Button
+                        onClick={() => handleDelete(project._id)}
+                        size="sm"
+                        className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 p-1.5 h-7 w-7 ml-2"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                      </Button>
+                    </div>
                   </div>
-                  <p className="text-gray-400 text-sm sm:text-base truncate">{project.clientName}</p>
                 </CardHeader>
                 <CardContent className="space-y-3 sm:space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-gray-400 text-xs sm:text-sm">Status:</span>
-                    <Select 
-                      value={project.status} 
-                      onValueChange={(value) => handleStatusChange(project._id, value)}
-                    >
-                      <SelectTrigger className="w-32 sm:w-36 bg-gray-800/50 border-gray-600 text-white text-xs sm:text-sm">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent className="bg-gray-800 border-gray-600">
-                        <SelectItem value="active" className="text-gray-300">
-                          <div className="flex items-center space-x-2">
-                            <Clock className="w-4 h-4 text-blue-500" />
-                            <span>Active</span>
-                          </div>
-                        </SelectItem>
-                        <SelectItem value="completed" className="text-gray-300">
-                          <div className="flex items-center space-x-2">
-                            <CheckCircle className="w-4 h-4 text-green-500" />
-                            <span>Completed</span>
-                          </div>
-                        </SelectItem>
-                      </SelectContent>
-                    </Select>
+                  {/* Status Display */}
+                  <div className="flex justify-between text-xs sm:text-sm">
+                    <span className="text-gray-400">Status:</span>
+                    <div className="flex items-center space-x-1">
+                      {project.status === 'active' ? (
+                        <>
+                          <Clock className="w-3 h-3 text-blue-500" />
+                          <span className="text-blue-400 ">Active</span>
+                        </>
+                      ) : (
+                        <>
+                          <CheckCircle className="w-3 h-3 text-green-500" />
+                          <span className="text-green-400">Completed</span>
+                        </>
+                      )}
+                    </div>
                   </div>
                   
                   <div className="space-y-1 sm:space-y-2 text-xs sm:text-sm">
@@ -491,6 +514,7 @@ export default function Dashboard() {
                       <span className="text-gray-300 text-right">{formatDate(project.updatedAt)}</span>
                     </div>
                   </div>
+
 
                   <div className="pt-1 sm:pt-2">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

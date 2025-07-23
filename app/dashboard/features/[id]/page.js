@@ -89,8 +89,12 @@ export default function FeaturesPage() {
   };
 
   const handleFeatureClick = (featureId) => {
-    // Future: Navigate to specific feature page
-    // router.push(`/dashboard/features/${id}/${featureId}`);
+    if (featureId === 'tasks') {
+      router.push(`/dashboard/features/${id}/tasks`);
+    } else {
+      // Future: Navigate to other feature pages
+      // router.push(`/dashboard/features/${id}/${featureId}`);
+    }
   };
 
   if (loading) {
