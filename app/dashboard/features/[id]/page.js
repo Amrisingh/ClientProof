@@ -91,10 +91,10 @@ export default function FeaturesPage() {
   const handleFeatureClick = (featureId) => {
     if (featureId === 'tasks') {
       router.push(`/dashboard/features/${id}/tasks`);
-    } else {
-      // Future: Navigate to other feature pages
-      // router.push(`/dashboard/features/${id}/${featureId}`);
+    } else if (featureId === 'files') {
+      router.push(`/dashboard/features/${id}/files`);
     }
+    // Future: add more features here
   };
 
   if (loading) {
@@ -148,7 +148,7 @@ export default function FeaturesPage() {
           {features.map((feature) => (
             <Card 
               key={feature.id} 
-              className="bg-gray-800/30 border-gray-600 backdrop-blur-sm transition-all duration-300 hover:bg-gray-800/50 hover:shadow-lg cursor-pointer group"
+              className="bg-[#23235b]/90 border border-gray-600 backdrop-blur-sm transition-all duration-300 hover:bg-gray-800/50 hover:shadow-lg cursor-pointer group"
               onClick={() => handleFeatureClick(feature.id)}
             >
               <CardHeader className="pb-3">

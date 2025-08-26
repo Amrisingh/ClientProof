@@ -3,10 +3,11 @@
 import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useUser } from '@clerk/nextjs';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Textarea } from "@/components/ui/textarea";
 import { 
   Dialog, 
   DialogContent, 
@@ -28,9 +29,13 @@ import {
   CheckCircle,
   Clock,
   Loader2,
-  CheckSquare
+  CheckSquare, 
+  Search,
+  Filter
 } from 'lucide-react';
 import toast, { Toaster } from 'react-hot-toast';
+import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
+import { AnimatePresence, motion } from "framer-motion";
 
 export default function TasksPage() {
   const { id: projectId } = useParams();
@@ -39,6 +44,7 @@ export default function TasksPage() {
   const [project, setProject] = useState(null);
   const [tasks, setTasks] = useState([]);
   const [filteredTasks, setFilteredTasks] = useState([]);
+  const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
@@ -49,15 +55,29 @@ export default function TasksPage() {
     description: '',
     status: 'in-progress'
   });
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [taskToDelete, setTaskToDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [editSaving, setEditSaving] = useState(false);
+
+  const fetchAll = async () => {
+    setLoading(true);
+    try {
+      await fetchProject();
+      await fetchTasks();
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    fetchProject();
-    fetchTasks();
+    fetchAll();
   }, [projectId]);
 
   useEffect(() => {
     filterTasks();
-  }, [tasks, statusFilter]);
+  }, [tasks, searchQuery, statusFilter]);
 
   const fetchProject = async () => {
     try {
@@ -72,12 +92,12 @@ export default function TasksPage() {
     } catch (error) {
       console.error('Error fetching project:', error);
       toast.error('Error loading project');
+      router.push('/dashboard');
     }
   };
 
   const fetchTasks = async () => {
     try {
-      setLoading(true);
       const response = await fetch(`/api/projects/${projectId}/tasks`);
       if (response.ok) {
         const data = await response.json();
@@ -88,17 +108,25 @@ export default function TasksPage() {
     } catch (error) {
       console.error('Error fetching tasks:', error);
       toast.error('Error fetching tasks');
-    } finally {
-      setLoading(false);
     }
   };
 
   const filterTasks = () => {
-    if (statusFilter === 'all') {
-      setFilteredTasks(tasks);
-    } else {
-      setFilteredTasks(tasks.filter(task => task.status === statusFilter));
+    let filtered = tasks;
+    
+    // Apply status filter
+    if (statusFilter !== 'all') {
+      filtered = filtered.filter(task => task.status === statusFilter);
     }
+    
+    // Apply search filter
+    if (searchQuery.trim()) {
+      filtered = filtered.filter(task => 
+        task.title.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+    }
+    
+    setFilteredTasks(filtered);
   };
 
   const handleSubmit = async (e) => {
@@ -109,6 +137,7 @@ export default function TasksPage() {
     }
 
     try {
+      setSaving(true);
       const response = await fetch(`/api/projects/${projectId}/tasks`, {
         method: 'POST',
         headers: {
@@ -130,6 +159,8 @@ export default function TasksPage() {
     } catch (error) {
       console.error('Error creating task:', error);
       toast.error('Error creating task');
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -151,6 +182,7 @@ export default function TasksPage() {
     }
 
     try {
+      setEditSaving(true);
       const response = await fetch(`/api/projects/${projectId}/tasks/${editingTask._id}`, {
         method: 'PUT',
         headers: {
@@ -173,19 +205,25 @@ export default function TasksPage() {
     } catch (error) {
       console.error('Error updating task:', error);
       toast.error('Error updating task');
+    } finally {
+      setEditSaving(false);
     }
   };
 
-  const handleDelete = async (taskId) => {
-    if (!confirm('Are you sure you want to delete this task?')) return;
+  const handleDeleteClick = (task) => {
+    setTaskToDelete(task);
+    setDeleteDialogOpen(true);
+  };
 
+  const confirmDelete = async () => {
+    if (!taskToDelete) return;
     try {
-      const response = await fetch(`/api/projects/${projectId}/tasks/${taskId}`, {
+      setDeleting(true);
+      const response = await fetch(`/api/projects/${projectId}/tasks/${taskToDelete._id}`, {
         method: 'DELETE',
       });
-
       if (response.ok) {
-        setTasks(tasks.filter(task => task._id !== taskId));
+        setTasks(tasks.filter(task => task._id !== taskToDelete._id));
         toast.success('Task deleted successfully!');
       } else {
         toast.error('Failed to delete task');
@@ -193,6 +231,10 @@ export default function TasksPage() {
     } catch (error) {
       console.error('Error deleting task:', error);
       toast.error('Error deleting task');
+    } finally {
+      setDeleting(false);
+      setDeleteDialogOpen(false);
+      setTaskToDelete(null);
     }
   };
 
@@ -233,13 +275,13 @@ export default function TasksPage() {
         {/* Header */}
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between mb-6 sm:mb-8 space-y-4 lg:space-y-0">
           <div>
-            <div className="flex items-center space-x-3 mb-2">
+            <div className="flex items-center gap-2 sm:gap-3 mb-2">
               <CheckSquare className="w-6 h-6 sm:w-7 sm:h-7 text-green-500" />
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
                 Task Manager
               </h1>
             </div>
-            <p className="text-gray-400 text-sm sm:text-base lg:text-lg">
+            <p className="text-gray-400 text-base sm:text-lg lg:text-xl">
               {project?.projectName} - {project?.clientName}
             </p>
           </div>
@@ -251,7 +293,7 @@ export default function TasksPage() {
                 Add Task
               </Button>
             </DialogTrigger>
-            <DialogContent className="bg-gray-800 border-gray-600 max-w-md w-[95vw] sm:w-full mx-4" showCloseButton={false}>
+            <DialogContent className="bg-gray-800 border-gray-600 w-full max-w-md mx-4 sm:w-full" showCloseButton={false}>
               <DialogHeader>
                 <DialogTitle className="text-white text-lg sm:text-xl">Add New Task</DialogTitle>
               </DialogHeader>
@@ -273,29 +315,30 @@ export default function TasksPage() {
                   <Label htmlFor="description" className="text-white text-sm sm:text-base">
                     Description <span className="text-red-500">*</span>
                   </Label>
-                  <Input
+                  <div className="mt-2" />
+                  <Textarea
                     id="description"
+                    name="description"
+                    placeholder="Description"
                     value={formData.description}
                     onChange={(e) => setFormData({...formData, description: e.target.value})}
                     className="bg-gray-800/50 border-gray-600 text-white text-sm sm:text-base"
-                    placeholder="Enter task description"
-                    required
                   />
                 </div>
                 <div className="flex flex-col sm:flex-row justify-end space-y-2 sm:space-y-0 sm:space-x-2 pt-3 sm:pt-4">
                   <Button 
                     type="button" 
-                    variant="outline" 
                     onClick={() => setIsDialogOpen(false)}
-                    className="border-gray-600 text-gray-300 hover:bg-gray-800 text-sm sm:text-base w-full sm:w-auto"
+                    className="bg-transparent border border-gray-600 text-gray-200 hover:bg-[#151b26] hover:text-white rounded-md px-5 py-2 text-base min-w-[96px] transition-colors flex items-center justify-center w-full sm:w-auto"
                   >
                     Cancel
                   </Button>
                   <Button 
                     type="submit"
                     className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-sm sm:text-base w-full sm:w-auto"
+                    disabled={saving}
                   >
-                    Add Task
+                    {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : "Add Task"}
                   </Button>
                 </div>
               </form>
@@ -325,12 +368,14 @@ export default function TasksPage() {
                   <Label htmlFor="editDescription" className="text-white text-sm sm:text-base">
                     Description <span className="text-red-500">*</span>
                   </Label>
-                  <Input
+                  <div className="mt-2" />
+                  <Textarea
                     id="editDescription"
+                    name="editDescription"
+                    placeholder="Description"
                     value={formData.description}
                     onChange={(e) => setFormData({...formData, description: e.target.value})}
                     className="bg-gray-800/50 border-gray-600 text-white text-sm sm:text-base"
-                    required
                   />
                 </div>
                 <div className="space-y-2">
@@ -377,21 +422,21 @@ export default function TasksPage() {
                 <div className="flex flex-col sm:flex-row justify-end space-y-2 sm:space-y-0 sm:space-x-2 pt-3 sm:pt-4">
                   <Button 
                     type="button" 
-                    variant="outline" 
                     onClick={() => {
                       setIsEditDialogOpen(false);
                       setEditingTask(null);
                       setFormData({ title: '', description: '', status: 'in-progress' });
                     }}
-                    className="border-gray-600 text-gray-300 hover:bg-gray-800 text-sm sm:text-base w-full sm:w-auto"
+                    className="bg-transparent border border-gray-600 text-gray-200 hover:bg-[#151b26] hover:text-white rounded-md px-5 py-2 text-base min-w-[96px] transition-colors flex items-center justify-center w-full sm:w-auto"
                   >
                     Cancel
                   </Button>
                   <Button 
                     type="submit"
                     className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-sm sm:text-base w-full sm:w-auto"
+                    disabled={editSaving}
                   >
-                    Update Task
+                    {editSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : "Update Task"}
                   </Button>
                 </div>
               </form>
@@ -399,175 +444,210 @@ export default function TasksPage() {
           </Dialog>
         </div>
 
-        {/* Stats and Filter Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6 mb-6 sm:mb-8">
-          {/* In Progress Card */}
-          <Card 
-            className={`bg-gray-800/50 border-gray-600 backdrop-blur-sm cursor-pointer transition-all duration-200 ${
-              statusFilter === 'in-progress' ? 'ring-2 ring-blue-500 bg-blue-500/10' : 'hover:bg-gray-800/70'
-            }`}
-            onClick={() => setStatusFilter(statusFilter === 'in-progress' ? 'all' : 'in-progress')}
-          >
-            <CardContent className="p-3 sm:p-4 lg:p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-gray-400 text-xs sm:text-sm font-medium">In Progress</p>
-                  <p className="text-lg sm:text-xl lg:text-2xl font-bold text-white mt-1">
-                    {tasks.filter(t => t.status === 'in-progress').length}
-                  </p>
-                </div>
-                <div className="p-2 sm:p-3 bg-gray-800/50 rounded-lg">
-                  <Clock className="w-5 h-5 sm:w-6 sm:h-6 text-blue-500" />
-                </div>
+        {/* Search and Filter Section */}
+        <div className="bg-[#23235b]/90 border border-gray-600 rounded-lg p-4 sm:p-6 mb-6 sm:mb-8 backdrop-blur-sm max-w-5xl mx-auto">
+           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+            {/* Search Bar */}
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <Input
+                placeholder="Search tasks..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="bg-[#151b26] border-gray-600 text-white pl-10 text-sm sm:text-base w-full placeholder:text-gray-400"
+              />
+            </div>
+            
+            {/* Filter Dropdown */}
+            <div className="relative">
+              <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4 z-10" />
+              <Select value={statusFilter} onValueChange={setStatusFilter}>
+                <SelectTrigger className="bg-[#151b26] border-gray-600 text-white text-sm sm:text-base w-full pl-10">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="bg-gray-800 border-gray-600">
+                  <SelectItem value="all" className="text-white hover:bg-gray-700">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-4 h-4 rounded-full bg-gradient-to-r from-blue-500 to-green-500" />
+                      <span>All</span>
+                    </div>
+                  </SelectItem>
+                  <SelectItem value="in-progress" className="text-white hover:bg-gray-700">
+                    <div className="flex items-center space-x-2">
+                      <Clock className="w-4 h-4 text-blue-500" />
+                      <span>In Progress</span>
+                    </div>
+                  </SelectItem>
+                  <SelectItem value="completed" className="text-white hover:bg-gray-700">
+                    <div className="flex items-center space-x-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Completed</span>
+                    </div>
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            
+            {/* Task Counts */}
+            <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-end gap-2 lg:gap-8 text-sm sm:text-base pr-0 lg:pr-2">
+              <div className="flex items-center gap-2">
+                <Clock className="w-4 h-4 text-blue-500" />
+                <span className="text-gray-400 whitespace-nowrap">In Progress:</span>
+                <span className="text-white font-semibold">
+                  {tasks.filter(t => t.status === 'in-progress').length}
+                </span>
               </div>
-            </CardContent>
-          </Card>
-
-          {/* Completed Card */}
-          <Card 
-            className={`bg-gray-800/50 border-gray-600 backdrop-blur-sm cursor-pointer transition-all duration-200 ${
-              statusFilter === 'completed' ? 'ring-2 ring-green-500 bg-green-500/10' : 'hover:bg-gray-800/70'
-            }`}
-            onClick={() => setStatusFilter(statusFilter === 'completed' ? 'all' : 'completed')}
-          >
-            <CardContent className="p-3 sm:p-4 lg:p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-gray-400 text-xs sm:text-sm font-medium">Completed</p>
-                  <p className="text-lg sm:text-xl lg:text-2xl font-bold text-white mt-1">
-                    {tasks.filter(t => t.status === 'completed').length}
-                  </p>
-                </div>
-                <div className="p-2 sm:p-3 bg-gray-800/50 rounded-lg">
-                  <CheckCircle className="w-5 h-5 sm:w-6 sm:h-6 text-green-500" />
-                </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-green-500" />
+                <span className="text-gray-400 whitespace-nowrap">Completed:</span>
+                <span className="text-white font-semibold">
+                  {tasks.filter(t => t.status === 'completed').length}
+                </span>
               </div>
-            </CardContent>
-          </Card>
-
-          {/* Filter Card */}
-          <Card className="bg-gray-800/50 border-gray-600 backdrop-blur-sm sm:col-span-2 lg:col-span-1">
-            <CardContent className="p-3 sm:p-4 lg:p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-gray-400 text-xs sm:text-sm font-medium">Filter</p>
-                  <p className="text-sm sm:text-base text-white mt-1 capitalize">
-                    {statusFilter === 'all' ? 'All Tasks' : statusFilter.replace('-', ' ')}
-                  </p>
-                </div>
-                <Button
-                  onClick={() => setStatusFilter('all')}
-                  variant="outline"
-                  size="sm"
-                  className="border-gray-600 text-gray-300 hover:bg-gray-700 text-xs sm:text-sm"
-                >
-                  Clear
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </div>
 
         {/* Tasks Section */}
         {filteredTasks.length === 0 ? (
-          <Card className="bg-gray-800/50 border-gray-600 backdrop-blur-sm">
+          <Card className="bg-[#181e29] border-gray-600 backdrop-blur-sm max-w-4xl mx-auto">
             <CardContent className="p-6 sm:p-8 lg:p-12 text-center">
-              <div className="border-2 border-dashed border-gray-600 rounded-lg p-6 sm:p-8">
-                <CheckSquare className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-gray-500 mx-auto mb-3 sm:mb-4" />
-                <h3 className="text-lg sm:text-xl font-semibold text-white mb-2">
-                  {tasks.length === 0 ? 'No Tasks Yet' : `No ${statusFilter === 'all' ? '' : statusFilter.replace('-', ' ')} Tasks`}
-                </h3>
-                <p className="text-gray-400 mb-3 sm:mb-4 text-sm sm:text-base">
-                  {tasks.length === 0 ? 'Create your first task to get started' : 'Try changing the filter or create a new task'}
-                </p>
-                {tasks.length === 0 && (
-                <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-                  <DialogTrigger asChild>
-                    <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-sm sm:text-base">
-                      <Plus className="w-4 h-4 mr-1 sm:mr-2" />
-                      Add Task
-                    </Button>
-                  </DialogTrigger>
-                </Dialog>
+              <div className="border-2 border-dashed border-gray-600 rounded-lg p-6 sm:p-8 bg-[#181e29]">
+                {tasks.length === 0 ? (
+                  <>
+                    <Plus className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-gray-500 mx-auto mb-3 sm:mb-4" />
+                    <h3 className="text-lg sm:text-xl font-semibold text-white mb-2">
+                      Create Your First Task
+                    </h3>
+                    <p className="text-gray-400 mb-3 sm:mb-4 text-sm sm:text-base">
+                      Get started by creating a new task for this project
+                    </p>
+                    <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+                      <DialogTrigger asChild>
+                        <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-sm sm:text-base">
+                          <Plus className="w-4 h-4 mr-1 sm:mr-2" />
+                          Create New Task
+                        </Button>
+                      </DialogTrigger>
+                    </Dialog>
+                  </>
+                ) : (
+                  <>
+                    <CheckSquare className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-gray-500 mx-auto mb-3 sm:mb-4" />
+                    <h3 className="text-lg sm:text-xl font-semibold text-white mb-2">
+                      No Tasks
+                    </h3>
+                    <p className="text-gray-400 mb-3 sm:mb-4 text-sm sm:text-base">
+                      Try adjusting your search or filter criteria
+                    </p>
+                  </>
                 )}
               </div>
             </CardContent>
           </Card>
         ) : (
-          <div className="space-y-3 sm:space-y-4">
-            {filteredTasks.map((task) => (
-              <Card key={task._id} className="bg-gray-800/30 border-gray-600 backdrop-blur-sm transition-all duration-300 hover:bg-gray-800/50">
-                <CardContent className="p-4 sm:p-5 lg:p-6">
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center space-x-3 mb-3 sm:mb-4">
-                        <div className={`w-3 h-3 rounded-full ${
-                          task.status === 'completed' ? 'bg-green-500' : 'bg-yellow-500'
-                        }`}></div>
-                        <h3 className="text-base sm:text-lg font-semibold text-white truncate">
-                          "{task.title}"
-                        </h3>
-                      </div>
-                      
-                      <div className="ml-6 space-y-2 sm:space-y-3 text-sm sm:text-base">
-                        <div className="flex items-start space-x-2">
-                          <span className="text-gray-400 min-w-0 flex-shrink-0">Description:</span>
-                          <span className="text-gray-300 flex-1 break-words">
-                            {task.description.split(' ').map((word, index) => (
-                              <span key={index} className={
-                                word === 'on' || word === 'and' ? 'text-blue-400' : ''
-                              }>
-                                {word}{' '}
+          <AnimatePresence initial={false}>
+            <div className="space-y-6 max-w-4xl mx-auto">
+              {filteredTasks.map((task) => (
+                <motion.div
+                  key={task._id}
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.22, ease: 'easeOut' }}
+                  layout
+                  style={{ width: '100%' }}
+                >
+                  <Card className="bg-[#23235b]/90 border border-gray-600 backdrop-blur-sm transition-all duration-300">
+                    <CardContent className="p-4 sm:p-5 lg:p-6">
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center space-x-3 mb-3 sm:mb-4">
+                            <div className={`w-3 h-3 rounded-full ${
+                              task.status === 'completed' ? 'bg-green-500' : 'bg-blue-500'
+                            }`}></div>
+                            <h3 className="text-base sm:text-lg font-semibold text-white truncate">
+                              {task.title}
+                            </h3>
+                          </div>
+                          
+                          <div className="ml-6 space-y-2 sm:space-y-3 text-sm sm:text-base">
+                            <div className="flex items-start space-x-2">
+                              <span className="text-gray-400 min-w-0 flex-shrink-0">Description:</span>
+                              <span className="text-gray-200 flex-1 break-words">
+                                {task.description.split(' ').map((word, index) => (
+                                  <span key={index}>
+                                    {word}{' '}
+                                  </span>
+                                ))}
                               </span>
-                            ))}
-                          </span>
-                        </div>
-                        
-                        <div className="flex items-center space-x-2">
-                          <span className="text-gray-400">Status:</span>
-                          <div className="flex items-center space-x-1">
-                            {task.status === 'in-progress' ? (
-                              <>
-                                <Clock className="w-3 h-3 sm:w-4 sm:h-4 text-blue-500" />
-                                <span className="text-blue-400">In Progress</span>
-                              </>
-                            ) : (
-                              <>
-                                <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 text-green-500" />
-                                <span className="text-green-400">Completed</span>
-                              </>
-                            )}
+                            </div>
+                            
+                            <div className="flex items-center space-x-2">
+                              <span className="text-gray-400">Status:</span>
+                              <div className="flex items-center space-x-1">
+                                {task.status === 'in-progress' ? (
+                                  <>
+                                    <Clock className="w-3 h-3 sm:w-4 sm:h-4 text-blue-500" />
+                                    <span className="text-blue-400">In Progress</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 text-green-500" />
+                                    <span className="text-green-400">Completed</span>
+                                  </>
+                                )}
+                              </div>
+                            </div>
+                            
+                            <div className="flex items-center space-x-2">
+                              <span className="text-gray-400">Last updated:</span>
+                              <span className="text-gray-200">{getTimeAgo(task.updatedAt)}</span>
+                            </div>
                           </div>
                         </div>
                         
-                        <div className="flex items-center space-x-2">
-                          <span className="text-blue-400">Last updated:</span>
-                          <span className="text-gray-300">{getTimeAgo(task.updatedAt)}</span>
+                        <div className="flex items-center space-x-1 sm:space-x-2 ml-3 sm:ml-4 flex-shrink-0">
+                          <Button
+                            onClick={() => handleEdit(task)}
+                            size="sm"
+                            className="bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 p-1.5 h-7 w-7 sm:h-8 sm:w-8"
+                          >
+                            <Edit className="w-3 h-3 sm:w-4 sm:h-4" />
+                          </Button>
+                          <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+                            <AlertDialogTrigger asChild>
+                              <Button
+                                onClick={() => handleDeleteClick(task)}
+                                size="sm"
+                                className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 p-1.5 h-7 w-7 sm:h-8 sm:w-8"
+                              >
+                                <Trash2 className="w-3 h-3 sm:w-4 sm:h-4" />
+                              </Button>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                              <AlertDialogHeader>
+                                <AlertDialogTitle>Delete Confirmation</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                  Are you sure you want to delete this task? This action cannot be undone.
+                                </AlertDialogDescription>
+                              </AlertDialogHeader>
+                              <AlertDialogFooter>
+                                <AlertDialogCancel onClick={() => setDeleteDialogOpen(false)}>Cancel</AlertDialogCancel>
+                                <AlertDialogAction onClick={confirmDelete} disabled={deleting} className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white">
+                                  {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : "Delete"}
+                                </AlertDialogAction>
+                              </AlertDialogFooter>
+                            </AlertDialogContent>
+                          </AlertDialog>
                         </div>
                       </div>
-                    </div>
-                    
-                    <div className="flex items-center space-x-1 sm:space-x-2 ml-3 sm:ml-4 flex-shrink-0">
-                      <Button
-                        onClick={() => handleEdit(task)}
-                        size="sm"
-                        className="bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 p-1.5 h-7 w-7 sm:h-8 sm:w-8"
-                      >
-                        <Edit className="w-3 h-3 sm:w-4 sm:h-4" />
-                      </Button>
-                      <Button
-                        onClick={() => handleDelete(task._id)}
-                        size="sm"
-                        className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 p-1.5 h-7 w-7 sm:h-8 sm:w-8"
-                      >
-                        <Trash2 className="w-3 h-3 sm:w-4 sm:h-4" />
-                      </Button>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
+          </AnimatePresence>
         )}
       </div>
     </div>

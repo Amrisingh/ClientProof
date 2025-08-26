@@ -1,10 +1,12 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
+import { useRouter } from 'next/navigation';
 import { Card, CardContent } from '@/components/ui/card';
 import { CheckCircle, Paperclip, MessageCircle, Brain, Calendar, Clock, TrendingUp, DollarSign, Globe } from 'lucide-react';
 
 export default function Home() {
+  const router = useRouter();
   const features = [
     {
       icon: <CheckCircle className="w-8 h-8 text-green-500" />,
@@ -78,7 +80,11 @@ export default function Home() {
               ClientProof gives freelancers and agencies a clean way to share real-time updates, files, and progress with clients — via a simple link.
             </p>
             <div className="flex justify-center mt-8 sm:mt-10 px-4">
-              <Button size="lg" className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white border-0 transition-all duration-200 shadow-lg hover:shadow-xl px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg font-semibold w-full sm:w-auto max-w-xs cursor-pointer">
+              <Button
+                size="lg"
+                className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white border-0 transition-all duration-200 shadow-lg hover:shadow-xl px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg font-semibold w-full sm:w-auto max-w-xs cursor-pointer"
+                onClick={() => router.push('/sign-up')}
+              >
                 Get Started
               </Button>
             </div>
@@ -100,7 +106,7 @@ export default function Home() {
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {features.map((feature, index) => (
-              <Card key={index} className="dark-card-bg card-hover shadow-lg hover:shadow-xl">
+              <Card key={index} className="bg-[#23235b]/90 border border-gray-600 backdrop-blur-sm card-hover shadow-lg hover:shadow-xl">
                 <CardContent className="p-6 sm:p-8 space-y-4">
                   <div className="flex items-center space-x-3">
                     {feature.icon}
