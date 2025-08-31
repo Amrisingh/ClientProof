@@ -132,7 +132,7 @@ export default function Home() {
               Why Choose Us
             </h2>
             <p className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto px-4">
-              Join thousands of freelancers and agencies who've transformed their client relationships
+              Join thousands of freelancers and agencies who&apos;ve transformed their client relationships
             </p>
           </div>
           

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useUser } from '@clerk/nextjs';
 import { Card, CardContent } from '@/components/ui/card';
@@ -61,25 +61,7 @@ export default function TasksPage() {
   const [saving, setSaving] = useState(false);
   const [editSaving, setEditSaving] = useState(false);
 
-  const fetchAll = async () => {
-    setLoading(true);
-    try {
-      await fetchProject();
-      await fetchTasks();
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchAll();
-  }, [projectId]);
-
-  useEffect(() => {
-    filterTasks();
-  }, [tasks, searchQuery, statusFilter]);
-
-  const fetchProject = async () => {
+  const fetchProject = useCallback(async () => {
     try {
       const response = await fetch(`/api/projects/${projectId}`);
       if (response.ok) {
@@ -94,9 +76,9 @@ export default function TasksPage() {
       toast.error('Error loading project');
       router.push('/dashboard');
     }
-  };
+  }, [projectId, router]);
 
-  const fetchTasks = async () => {
+  const fetchTasks = useCallback(async () => {
     try {
       const response = await fetch(`/api/projects/${projectId}/tasks`);
       if (response.ok) {
@@ -109,9 +91,19 @@ export default function TasksPage() {
       console.error('Error fetching tasks:', error);
       toast.error('Error fetching tasks');
     }
-  };
+  }, [projectId]);
 
-  const filterTasks = () => {
+  const fetchAll = useCallback(async () => {
+    setLoading(true);
+    try {
+      await fetchProject();
+      await fetchTasks();
+    } finally {
+      setLoading(false);
+    }
+  }, [fetchProject, fetchTasks]);
+
+  const filterTasks = useCallback(() => {
     let filtered = tasks;
     
     // Apply status filter
@@ -127,7 +119,15 @@ export default function TasksPage() {
     }
     
     setFilteredTasks(filtered);
-  };
+  }, [tasks, statusFilter, searchQuery]);
+
+  useEffect(() => {
+    fetchAll();
+  }, [projectId, fetchAll]);
+
+  useEffect(() => {
+    filterTasks();
+  }, [tasks, searchQuery, statusFilter, filterTasks]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

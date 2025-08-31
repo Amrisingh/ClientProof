@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useUser } from "@clerk/nextjs";
 import { Card, CardContent } from "@/components/ui/card";
@@ -64,31 +64,7 @@ export default function FilesPage() {
   const [saving, setSaving] = useState(false);
   const [lastScroll, setLastScroll] = useState(0);
 
-  const fetchAll = async () => {
-    setLoading(true);
-    try {
-      await fetchProject();
-      await fetchFiles();
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Only show loading spinner on projectId change
-  useEffect(() => {
-    fetchAll();
-  }, [projectId]);
-
-  // On sortOrder change, just fetch files (no loading spinner)
-  useEffect(() => {
-    fetchFiles();
-  }, [sortOrder]);
-
-  useEffect(() => {
-    filterFiles();
-  }, [files, searchQuery]);
-
-  const fetchProject = async () => {
+  const fetchProject = useCallback(async () => {
     try {
       const response = await fetch(`/api/projects/${projectId}`);
       if (response.ok) {
@@ -103,9 +79,9 @@ export default function FilesPage() {
       toast.error("Error loading project");
       router.push("/dashboard");
     }
-  };
+  }, [projectId, router]);
 
-  const fetchFiles = async () => {
+  const fetchFiles = useCallback(async () => {
     try {
       const response = await fetch(`/api/projects/${projectId}/files?sort=${sortOrder}`);
       if (response.ok) {
@@ -118,9 +94,9 @@ export default function FilesPage() {
       console.error("Error fetching files:", error);
       toast.error("Error fetching files");
     }
-  };
+  }, [projectId, sortOrder]);
 
-  const filterFiles = () => {
+  const filterFiles = useCallback(() => {
     let filtered = files;
     if (searchQuery) {
       filtered = files.filter((f) =>
@@ -129,7 +105,31 @@ export default function FilesPage() {
       );
     }
     setFilteredFiles(filtered);
-  };
+  }, [files, searchQuery]);
+
+  const fetchAll = useCallback(async () => {
+    setLoading(true);
+    try {
+      await fetchProject();
+      await fetchFiles();
+    } finally {
+      setLoading(false);
+    }
+  }, [fetchProject, fetchFiles]);
+
+  // Only show loading spinner on projectId change
+  useEffect(() => {
+    fetchAll();
+  }, [projectId, fetchAll]);
+
+  // On sortOrder change, just fetch files (no loading spinner)
+  useEffect(() => {
+    fetchFiles();
+  }, [sortOrder, fetchFiles]);
+
+  useEffect(() => {
+    filterFiles();
+  }, [files, searchQuery, filterFiles]);
 
   const handleUploadTypeChange = (value) => {
     setUploadType(value);
