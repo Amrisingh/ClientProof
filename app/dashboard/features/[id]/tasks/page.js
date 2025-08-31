@@ -269,7 +269,7 @@ export default function TasksPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-tr from-[#1b1b3f] via-[#14102b] to-[#1b1b41]">
+    <div className="min-h-screen bg-gradient-to-tr from-[#1b1b3f] via-[#14102b] to-[#18132c]">
       <Toaster position="top-right" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
@@ -576,7 +576,7 @@ export default function TasksPage() {
                               <span className="text-gray-400 min-w-0 flex-shrink-0">Description:</span>
                               <span className="text-gray-200 flex-1 break-words">
                                 {task.description.split(' ').map((word, index) => (
-                                  <span key={index}>
+                                  <span key={index} className='break-all'>
                                     {word}{' '}
                                   </span>
                                 ))}
