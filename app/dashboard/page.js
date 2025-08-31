@@ -260,7 +260,7 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-900 ">
+    <div className="min-h-screen bg-gradient-to-br from-[#1a1a41] via-[#16132f] to-[#1a1a41] ">
       <Toaster position="top-right" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}

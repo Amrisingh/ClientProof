@@ -269,7 +269,7 @@ export default function TasksPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-900">
+    <div className="min-h-screen bg-gradient-to-tr from-[#1b1b3f] via-[#14102b] to-[#1b1b41]">
       <Toaster position="top-right" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
