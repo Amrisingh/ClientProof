@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useUser, UserButton } from '@clerk/nextjs';
 import { Menu, X } from 'lucide-react';
+import { pjs, rob } from '@/app/fonts';
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -15,7 +16,7 @@ export default function Navbar() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <Link href="/" className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-purple-500 to-pink-400 bg-clip-text text-transparent hover:from-purple-500 hover:to-pink-500 transition-all duration-300">
+            <Link href="/"  className={` text-xl sm:text-2xl font-bold bg-gradient-to-r from-purple-500 to-pink-400 bg-clip-text text-transparent hover:from-purple-500 hover:to-pink-500 transition-all duration-300`}>
               ClientProof
             </Link>
           </div>
@@ -37,7 +38,7 @@ export default function Navbar() {
                 <>
                   <Link 
                     href="/dashboard" 
-                    className="text-white hover:text-purple-400 transition-colors px-3 py-2 text-sm font-medium"
+                    className={` ${pjs.className} text-white hover:text-purple-400 transition-colors px-3 py-2 text-sm font-medium`}
                   >
                     Dashboard
                   </Link>

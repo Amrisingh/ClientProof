@@ -287,7 +287,7 @@ export default function FilesPage() {
                 Shared Files
               </h1>
             </div>
-            <p className="text-gray-400 text-base sm:text-lg lg:text-xl">
+            <p className="text-gray-100 text-base sm:text-lg lg:text-xl">
               {project?.projectName} - {project?.clientName}
             </p>
           </div>
@@ -430,7 +430,7 @@ export default function FilesPage() {
            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             {/* Search Bar */}
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-100 w-4 h-4" />
               <Input
                 placeholder="Search files or links..."
                 value={searchQuery}
@@ -464,7 +464,7 @@ export default function FilesPage() {
                     <h3 className="text-lg sm:text-xl font-semibold text-white mb-2">
                       Upload Your First File
                     </h3>
-                    <p className="text-gray-400 mb-3 sm:mb-4 text-sm sm:text-base">
+                    <p className="text-gray-100 mb-3 sm:mb-4 text-sm sm:text-base">
                       Get started by uploading a file or sharing a link for this project
                     </p>
                     <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
@@ -482,7 +482,7 @@ export default function FilesPage() {
                     <h3 className="text-lg sm:text-xl font-semibold text-white mb-2">
                       No Files
                     </h3>
-                    <p className="text-gray-400 mb-3 sm:mb-4 text-sm sm:text-base">
+                    <p className="text-gray-100 mb-3 sm:mb-4 text-sm sm:text-base">
                       Try adjusting your search or filter criteria
                     </p>
                   </>
@@ -521,19 +521,19 @@ export default function FilesPage() {
                           </div>
                           <div className="ml-6 space-y-2 sm:space-y-3 text-sm sm:text-base">
                             <div className="flex items-start space-x-2">
-                              <span className="text-gray-400 min-w-0 flex-shrink-0">Description:</span>
+                              <span className="text-gray-100 min-w-0 flex-shrink-0">Description:</span>
                               <span className="text-gray-200 flex-1 break-words">
                                 {file.description || <span className="italic text-gray-500">No description</span>}
                               </span>
                             </div>
                             <div className="flex items-center space-x-2">
-                              <span className="text-gray-400">Type:</span>
+                              <span className="text-gray-100">Type:</span>
                               <span className={file.type === "file" ? "text-blue-400" : "text-cyan-400"}>
                                 {file.type === "file" ? "File" : "Link"}
                               </span>
                             </div>
                             <div className="flex items-center space-x-2">
-                              <span className="text-gray-400">Uploaded:</span>
+                              <span className="text-gray-100">Uploaded:</span>
                               <span className="text-gray-200">{getTimeAgo(file.createdAt)}</span>
                             </div>
                           </div>

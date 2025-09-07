@@ -128,7 +128,7 @@ export default function FeaturesPage() {
             <h1 className="text-2xl sm:text-3xl font-bold text-white">
               {project.projectName}
             </h1>
-            <p className="text-gray-400 mt-1 text-sm sm:text-base">
+            <p className="text-gray-100 mt-1 text-sm sm:text-base">
               Client: {project.clientName}
             </p>
           </div>
@@ -136,7 +136,7 @@ export default function FeaturesPage() {
             <span className={`px-3 py-1 rounded-full text-xs font-medium ${
               project.status === 'active' 
                 ? 'bg-green-500/20 text-green-400 border border-green-500/30' 
-                : 'bg-gray-500/20 text-gray-400 border border-gray-500/30'
+                : 'bg-gray-500/20 text-gray-100 border border-gray-500/30'
             }`}>
               {project.status === 'active' ? 'Active' : 'Completed'}
             </span>

@@ -281,7 +281,7 @@ export default function TasksPage() {
                 Task Manager
               </h1>
             </div>
-            <p className="text-gray-400 text-base sm:text-lg lg:text-xl">
+            <p className="text-gray-100 text-base sm:text-lg lg:text-xl">
               {project?.projectName} - {project?.clientName}
             </p>
           </div>
@@ -449,7 +449,7 @@ export default function TasksPage() {
            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
             {/* Search Bar */}
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-100 w-4 h-4" />
               <Input
                 placeholder="Search tasks..."
                 value={searchQuery}
@@ -460,7 +460,7 @@ export default function TasksPage() {
             
             {/* Filter Dropdown */}
             <div className="relative">
-              <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4 z-10" />
+              <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-100 w-4 h-4 z-10" />
               <Select value={statusFilter} onValueChange={setStatusFilter}>
                 <SelectTrigger className="bg-[#151b26] border-gray-600 text-white text-sm sm:text-base w-full pl-10">
                   <SelectValue />
@@ -492,14 +492,14 @@ export default function TasksPage() {
             <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-end gap-2 lg:gap-8 text-sm sm:text-base pr-0 lg:pr-2">
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-blue-500" />
-                <span className="text-gray-400 whitespace-nowrap">In Progress:</span>
+                <span className="text-gray-100 whitespace-nowrap">In Progress:</span>
                 <span className="text-white font-semibold">
                   {tasks.filter(t => t.status === 'in-progress').length}
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-green-500" />
-                <span className="text-gray-400 whitespace-nowrap">Completed:</span>
+                <span className="text-gray-100 whitespace-nowrap">Completed:</span>
                 <span className="text-white font-semibold">
                   {tasks.filter(t => t.status === 'completed').length}
                 </span>
@@ -519,7 +519,7 @@ export default function TasksPage() {
                     <h3 className="text-lg sm:text-xl font-semibold text-white mb-2">
                       Create Your First Task
                     </h3>
-                    <p className="text-gray-400 mb-3 sm:mb-4 text-sm sm:text-base">
+                    <p className="text-gray-100 mb-3 sm:mb-4 text-sm sm:text-base">
                       Get started by creating a new task for this project
                     </p>
                     <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
@@ -537,7 +537,7 @@ export default function TasksPage() {
                     <h3 className="text-lg sm:text-xl font-semibold text-white mb-2">
                       No Tasks
                     </h3>
-                    <p className="text-gray-400 mb-3 sm:mb-4 text-sm sm:text-base">
+                    <p className="text-gray-100 mb-3 sm:mb-4 text-sm sm:text-base">
                       Try adjusting your search or filter criteria
                     </p>
                   </>
@@ -573,7 +573,7 @@ export default function TasksPage() {
                           
                           <div className="ml-6 space-y-2 sm:space-y-3 text-sm sm:text-base">
                             <div className="flex items-start space-x-2">
-                              <span className="text-gray-400 min-w-0 flex-shrink-0">Description:</span>
+                              <span className="text-gray-100 min-w-0 flex-shrink-0">Description:</span>
                               <span className="text-gray-200 flex-1 break-words">
                                 {task.description.split(' ').map((word, index) => (
                                   <span key={index} className='break-all'>
@@ -584,7 +584,7 @@ export default function TasksPage() {
                             </div>
                             
                             <div className="flex items-center space-x-2">
-                              <span className="text-gray-400">Status:</span>
+                              <span className="text-gray-100">Status:</span>
                               <div className="flex items-center space-x-1">
                                 {task.status === 'in-progress' ? (
                                   <>
@@ -601,7 +601,7 @@ export default function TasksPage() {
                             </div>
                             
                             <div className="flex items-center space-x-2">
-                              <span className="text-gray-400">Last updated:</span>
+                              <span className="text-gray-100">Last updated:</span>
                               <span className="text-gray-200">{getTimeAgo(task.updatedAt)}</span>
                             </div>
                           </div>

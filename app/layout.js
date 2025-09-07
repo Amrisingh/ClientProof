@@ -3,8 +3,8 @@ import Navbar from '@/components/navbar';
 import Footer from '@/components/footer';
 import { ClerkProvider } from '@clerk/nextjs';
 import "./globals.css";
+import { pjs } from './fonts';
 
-const inter = Inter({ subsets: ['latin'] });
 
 export const metadata = {
   title: 'ClientProof - Client Updates Simplified',
@@ -16,7 +16,7 @@ export default function RootLayout({ children }) {
     <ClerkProvider>
     <html lang="en">
       <body
-        className={inter.className}
+        className={pjs.className}
       >
         <div className="min-h-screen bg-gray-900">
         <Navbar />

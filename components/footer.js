@@ -10,7 +10,7 @@ export default function Footer() {
               <h3 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
                 ClientProof
               </h3>
-              <p className="text-gray-400 text-sm sm:text-base max-w-xs">
+              <p className="text-gray-100 text-sm sm:text-base max-w-xs">
                 Simplifying client communication for freelancers and agencies worldwide.
               </p>
             </div>
@@ -21,13 +21,13 @@ export default function Footer() {
               <div className="space-y-2">
                 <Link 
                   href="/terms" 
-                  className="block text-gray-400 hover:text-white transition-colors duration-200 text-sm"
+                  className="block text-gray-100 hover:text-white transition-colors duration-200 text-sm"
                 >
                   Terms and Conditions
                 </Link>
                 <Link 
                   href="/privacy" 
-                  className="block text-gray-400 hover:text-white transition-colors duration-200 text-sm"
+                  className="block text-gray-100 hover:text-white transition-colors duration-200 text-sm"
                 >
                   Privacy Policy
                 </Link>
@@ -38,7 +38,7 @@ export default function Footer() {
             <div className="space-y-4">
               <h4 className="text-white font-semibold text-sm sm:text-base">Contact</h4>
               <div className="space-y-2">
-                <p className="text-gray-400 text-sm">Email:</p>
+                <p className="text-gray-100 text-sm">Email:</p>
                 <a 
                   href="mailto:support@clientproof.com" 
                   className="text-purple-400 hover:text-purple-300 transition-colors duration-200 text-sm"
@@ -51,7 +51,7 @@ export default function Footer() {
           
           {/* Copyright */}
           <div className="mt-6 sm:mt-8 pt-6 sm:pt-8 border-t border-purple-500/20">
-            <p className="text-center text-gray-400 text-sm">
+            <p className="text-center text-gray-100 text-sm">
               © 2025 ClientProof. All rights reserved.
             </p>
           </div>

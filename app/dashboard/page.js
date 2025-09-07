@@ -269,7 +269,7 @@ export default function Dashboard() {
             <h1 className="text-2xl sm:text-3xl font-bold text-white">
               Welcome back, {user?.firstName || 'User'}!
             </h1>
-            <p className="text-gray-400 mt-1 sm:mt-2 text-sm sm:text-base">
+            <p className="text-gray-100 mt-1 sm:mt-2 text-sm sm:text-base">
               Here&apos;s what&apos;s happening with your projects today.
             </p>
           </div>
@@ -458,18 +458,18 @@ export default function Dashboard() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center ">
             {/* Search Bar */}
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-100 w-4 h-4" />
               <Input
                 placeholder="Search projects..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="bg-[#151b26] border-gray-600 text-white pl-10 text-sm sm:text-base w-full placeholder:text-gray-400"
+                className="bg-[#151b26] border-gray-600 text-white pl-10 text-sm sm:text-base w-full placeholder:text-gray-100"
               />
             </div>
             
             {/* Filter Dropdown */}
             <div className="relative">
-              <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4 z-10" />
+              <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-100 w-4 h-4 z-10" />
               <Select value={statusFilter} onValueChange={setStatusFilter}>
                 <SelectTrigger className="bg-[#151b26] border-gray-600 text-white text-sm sm:text-base w-full pl-10">
                   <SelectValue>
@@ -520,14 +520,14 @@ export default function Dashboard() {
             <div className="flex items-center justify-center lg:justify-end gap-8 text-sm sm:text-base pr-8">
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-blue-500" />
-                <span className="text-gray-400">Active:</span>
+                <span className="text-gray-100">Active:</span>
                 <span className="text-white font-semibold">
                   {projects.filter(p => p.status === 'active').length}
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-green-500" />
-                <span className="text-gray-400">Completed:</span>
+                <span className="text-gray-100">Completed:</span>
                 <span className="text-white font-semibold">
                   {projects.filter(p => p.status === 'completed').length}
                 </span>
@@ -545,7 +545,7 @@ export default function Dashboard() {
                 <h3 className="text-lg sm:text-xl font-semibold text-white mb-2">
                   {projects.length === 0 ? 'Create Your First Project' : 'No Projects Found'}
                 </h3>
-                <p className="text-gray-400 mb-3 sm:mb-4 text-sm sm:text-base">
+                <p className="text-gray-100 mb-3 sm:mb-4 text-sm sm:text-base">
                   {projects.length === 0 
                     ? 'Get started by creating a new project for your client' 
                     : 'Try adjusting your search or filter criteria'
@@ -582,7 +582,7 @@ export default function Dashboard() {
                       <div className="flex items-start justify-between">
                         <div className="flex-1 min-w-0">
                           <CardTitle className="text-white text-base sm:text-lg truncate">{project.projectName}</CardTitle>
-                          <p className="text-gray-400 text-sm sm:text-base truncate">{project.clientName}</p>
+                          <p className="text-gray-100 text-sm sm:text-base truncate">{project.clientName}</p>
                         </div>
                         <div className="flex items-center space-x-3 ml-2 flex-shrink-0">
                           <Button
@@ -623,7 +623,7 @@ export default function Dashboard() {
                     <CardContent className="space-y-3 sm:space-y-4">
                       {/* Status Display */}
                       <div className="flex justify-between text-xs sm:text-sm">
-                        <span className="text-gray-400">Status:</span>
+                        <span className="text-gray-100">Status:</span>
                         <div className="flex items-center space-x-1">
                           {project.status === 'active' ? (
                             <>
@@ -641,11 +641,11 @@ export default function Dashboard() {
                       
                       <div className="space-y-1 sm:space-y-2 text-xs sm:text-sm">
                         <div className="flex justify-between">
-                          <span className="text-gray-400">Created:</span>
+                          <span className="text-gray-100">Created:</span>
                           <span className="text-gray-300 text-right">{formatDate(project.createdAt)}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-gray-400">Updated:</span>
+                          <span className="text-gray-100">Updated:</span>
                           <span className="text-gray-300 text-right">{formatDate(project.updatedAt)}</span>
                         </div>
                       </div>

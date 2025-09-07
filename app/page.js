@@ -99,7 +99,7 @@ export default function Home() {
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-4 px-4">
               Features Highlight
             </h2>
-            <p className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto px-4">
+            <p className="text-gray-100 text-base sm:text-lg max-w-2xl mx-auto px-4">
               Everything you need to keep your clients informed and engaged
             </p>
           </div>
@@ -131,7 +131,7 @@ export default function Home() {
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-4 px-4">
               Why Choose Us
             </h2>
-            <p className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto px-4">
+            <p className="text-gray-100 text-base sm:text-lg max-w-2xl mx-auto px-4">
               Join thousands of freelancers and agencies who&apos;ve transformed their client relationships
             </p>
           </div>
