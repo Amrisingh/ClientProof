@@ -130,7 +130,7 @@
     font-family: var(--fonts-rob);
     font-weight: 400;
   }
-  p, span{
+  p, span, input{
     font-family: var(--font-pjs);
     font-weight: 300 ;
   }
@@ -157,9 +157,10 @@
 }
 
 .glass-effect {
-  background: rgba(30, 27, 75, 0.7);
+  background: linear-gradient(120deg, rgba(25, 25, 26, 0.63), rgba(27, 24, 68, 0.705), rgba(24, 24, 36, 0.63), rgba(29, 24, 68, 0.705), rgba(17, 17, 17, 0.63));
   backdrop-filter: blur(20px);
   border: 1px solid rgba(139, 92, 246, 0.2);
 }
+
 
 

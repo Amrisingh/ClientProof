@@ -99,7 +99,7 @@ export default function FeaturesPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#1d1d4b] via-[#1a1736] to-[#1f1f50] flex items-center justify-center">
         <div className="flex items-center space-x-2 text-white">
           <Loader2 className="w-6 h-6 animate-spin" />
           <span>Loading...</span>
@@ -110,7 +110,7 @@ export default function FeaturesPage() {
 
   if (!project) {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#1d1d4b] via-[#1a1736] to-[#1f1f50] flex items-center justify-center">
         <div className="text-center text-white">
           <h1 className="text-2xl font-bold mb-4">Project Not Found</h1>
         </div>
@@ -148,7 +148,7 @@ export default function FeaturesPage() {
           {features.map((feature) => (
             <Card 
               key={feature.id} 
-              className="bg-[#23235b]/90 border border-gray-600 backdrop-blur-sm transition-all duration-300 hover:bg-gray-800/50 hover:shadow-lg cursor-pointer group"
+              className="bg-[#20134d] border border-gray-600 backdrop-blur-sm transition-all duration-300 hover:bg-gray-900 hover:shadow-lg cursor-pointer group"
               onClick={() => handleFeatureClick(feature.id)}
             >
               <CardHeader className="pb-3">
