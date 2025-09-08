@@ -58,10 +58,12 @@ export default function Home() {
     }
   ];
 
+
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-16 sm:py-20 lg:py-32 overflow-hidden dark-gradient-bg">
+      <section className="relative py-16 sm:py-20 lg:py-32 overflow-hidden bg-gradient-to-br from-indigo-900 via-purple-900 to-black">
+        <div className="absolute inset-0 bg-gradient-to-tr from-purple-900/10 via-transparent to-blue-900/10 pointer-events-none" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="space-y-6 sm:space-y-8">
             <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold leading-tight">
@@ -93,7 +95,7 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section className="py-16 sm:py-20 relative bg-gray-900">
+      <section className="py-16 sm:py-20 relative bg-gradient-to-tr from-gray-950 via-gray-900 to-gray-950">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-4 px-4">
@@ -106,7 +108,7 @@ export default function Home() {
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {features.map((feature, index) => (
-              <Card key={index} className="bg-[#23235b]/90 border border-gray-600 backdrop-blur-sm card-hover shadow-lg hover:shadow-xl">
+              <Card key={index} className="bg-[#1a1a3d]/90 border border-gray-700 backdrop-blur-sm card-hover shadow-lg hover:shadow-xl">
                 <CardContent className="p-6 sm:p-8 space-y-4">
                   <div className="flex items-center space-x-3">
                     {feature.icon}
@@ -125,7 +127,7 @@ export default function Home() {
       </section>
 
       {/* Why Choose Us Section */}
-      <section className="py-16 sm:py-20 relative bg-gray-800/50">
+      <section className="py-16 sm:py-20 relative bg-gradient-to-tr from-gray-900 via-gray-800 to-gray-900">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-4 px-4">
@@ -138,7 +140,7 @@ export default function Home() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {benefits.map((benefit, index) => (
-              <Card key={index} className="dark-card-bg card-hover shadow-lg hover:shadow-xl">
+              <Card key={index} className="bg-[#111827]/90 border border-gray-700 backdrop-blur-sm card-hover shadow-lg hover:shadow-xl">
                 <CardContent className="p-6 sm:p-8 space-y-4">
                   <div className="flex items-center space-x-4">
                     {benefit.icon}

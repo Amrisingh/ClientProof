@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { Button } from "@/components/ui/button";
 import { useState } from 'react';
 import { useUser, UserButton } from '@clerk/nextjs';
 import { Menu, X } from 'lucide-react';
@@ -19,7 +20,7 @@ export default function Navbar() {
               ClientProof
             </Link>
           </div>
-          
+             
           {/* Mobile menu button */}
           <div className="md:hidden">
             <button
@@ -35,16 +36,18 @@ export default function Navbar() {
             {!isLoaded ? null : (
               isSignedIn ? (
                 <>
+                 <Button className="bg-slate-700 text-white hover:bg-gray-800 hover:shadow-[0_0_10px_rgba(200,200,200,0.9)] transition-all duration-300 hover:scale-102">
                   <Link 
                     href="/dashboard" 
-                    className="text-white hover:text-purple-400 transition-colors px-3 py-2 text-sm font-medium"
+                    onClick={() => setIsMenuOpen(false)}
                   >
-                    Dashboard
+                   Dashboard
                   </Link>
+                 </Button> 
                   <UserButton 
                     appearance={{
                       elements: {
-                        avatarBox: "w-8 h-8"
+                        avatarBox: "w-8 h-8 m-2"
                       }
                     }}
                   />
