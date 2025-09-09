@@ -259,7 +259,7 @@ export default function TasksPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-tr from-[#1b1b3f] via-[#14102b] to-[#18132c] flex items-center justify-center">
         <div className="flex items-center space-x-2 text-white">
           <Loader2 className="w-6 h-6 animate-spin" />
           <span>Loading...</span>
@@ -281,7 +281,7 @@ export default function TasksPage() {
                 Task Manager
               </h1>
             </div>
-            <p className="text-gray-400 text-base sm:text-lg lg:text-xl">
+            <p className="text-white text-base sm:text-lg lg:text-xl">
               {project?.projectName} - {project?.clientName}
             </p>
           </div>
@@ -329,7 +329,7 @@ export default function TasksPage() {
                   <Button 
                     type="button" 
                     onClick={() => setIsDialogOpen(false)}
-                    className="bg-transparent border border-gray-600 text-gray-200 hover:bg-[#151b26] hover:text-white rounded-md px-5 py-2 text-base min-w-[96px] transition-colors flex items-center justify-center w-full sm:w-auto"
+                    className="bg-transparent border border-gray-600 text-gray-200 hover:bg-gray-100 hover:text-black rounded-md px-5 py-2 text-base min-w-[96px] transition-colors flex items-center justify-center w-full sm:w-auto"
                   >
                     Cancel
                   </Button>
@@ -427,7 +427,7 @@ export default function TasksPage() {
                       setEditingTask(null);
                       setFormData({ title: '', description: '', status: 'in-progress' });
                     }}
-                    className="bg-transparent border border-gray-600 text-gray-200 hover:bg-[#151b26] hover:text-white rounded-md px-5 py-2 text-base min-w-[96px] transition-colors flex items-center justify-center w-full sm:w-auto"
+                    className="bg-transparent border border-gray-600 text-gray-200 hover:bg-gray-100 hover:text-black rounded-md px-5 py-2 text-base min-w-[96px] transition-colors flex items-center justify-center w-full sm:w-auto"
                   >
                     Cancel
                   </Button>
@@ -445,27 +445,27 @@ export default function TasksPage() {
         </div>
 
         {/* Search and Filter Section */}
-        <div className="bg-[#23235b]/90 border border-gray-600 rounded-lg p-4 sm:p-6 mb-6 sm:mb-8 backdrop-blur-sm max-w-5xl mx-auto">
+        <div className="bg-gradient-to-br from-[#141449] via-[#191544] to-[#11113f] border border-cyan-900 rounded-lg p-4 sm:p-6 mb-6 sm:mb-8 backdrop-blur-sm max-w-5xl mx-auto">
            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
             {/* Search Bar */}
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white w-4 h-4" />
               <Input
                 placeholder="Search tasks..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="bg-[#151b26] border-gray-600 text-white pl-10 text-sm sm:text-base w-full placeholder:text-gray-400"
+                className="bg-[#110f25] border-gray-600 text-white pl-10 text-sm sm:text-base w-full placeholder:text-gray-400"
               />
             </div>
             
             {/* Filter Dropdown */}
             <div className="relative">
-              <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4 z-10" />
+              <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-300 w-4 h-4 z-10" />
               <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger className="bg-[#151b26] border-gray-600 text-white text-sm sm:text-base w-full pl-10">
+                <SelectTrigger className="bg-[#110f25] border-gray-600 text-white text-sm sm:text-base w-full pl-10">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-gray-800 border-gray-600">
+                <SelectContent className="bg-gray-900 border-gray-600">
                   <SelectItem value="all" className="text-white hover:bg-gray-700">
                     <div className="flex items-center space-x-2">
                       <div className="w-4 h-4 rounded-full bg-gradient-to-r from-blue-500 to-green-500" />
@@ -492,14 +492,14 @@ export default function TasksPage() {
             <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-end gap-2 lg:gap-8 text-sm sm:text-base pr-0 lg:pr-2">
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-blue-500" />
-                <span className="text-gray-400 whitespace-nowrap">In Progress:</span>
+                <span className="text-white whitespace-nowrap">In Progress:</span>
                 <span className="text-white font-semibold">
                   {tasks.filter(t => t.status === 'in-progress').length}
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-green-500" />
-                <span className="text-gray-400 whitespace-nowrap">Completed:</span>
+                <span className="text-white whitespace-nowrap">Completed:</span>
                 <span className="text-white font-semibold">
                   {tasks.filter(t => t.status === 'completed').length}
                 </span>
@@ -510,7 +510,7 @@ export default function TasksPage() {
 
         {/* Tasks Section */}
         {filteredTasks.length === 0 ? (
-          <Card className="bg-[#181e29] border-gray-600 backdrop-blur-sm max-w-4xl mx-auto">
+          <Card className="bg-[#000000] border-gray-600 backdrop-blur-sm max-w-4xl mx-auto">
             <CardContent className="p-6 sm:p-8 lg:p-12 text-center">
               <div className="border-2 border-dashed border-gray-600 rounded-lg p-6 sm:p-8 bg-[#181e29]">
                 {tasks.length === 0 ? (
@@ -519,7 +519,7 @@ export default function TasksPage() {
                     <h3 className="text-lg sm:text-xl font-semibold text-white mb-2">
                       Create Your First Task
                     </h3>
-                    <p className="text-gray-400 mb-3 sm:mb-4 text-sm sm:text-base">
+                    <p className="text-white mb-3 sm:mb-4 text-sm sm:text-base">
                       Get started by creating a new task for this project
                     </p>
                     <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
@@ -537,7 +537,7 @@ export default function TasksPage() {
                     <h3 className="text-lg sm:text-xl font-semibold text-white mb-2">
                       No Tasks
                     </h3>
-                    <p className="text-gray-400 mb-3 sm:mb-4 text-sm sm:text-base">
+                    <p className="text-white mb-3 sm:mb-4 text-sm sm:text-base">
                       Try adjusting your search or filter criteria
                     </p>
                   </>
@@ -558,7 +558,7 @@ export default function TasksPage() {
                   layout
                   style={{ width: '100%' }}
                 >
-                  <Card className="bg-[#23235b]/90 border border-gray-600 backdrop-blur-sm transition-all duration-300">
+                  <Card className="bg-gradient-to-br from-[#171752] via-[#111847] to-[#0e1842] border border-gray-600 backdrop-blur-sm transition-all duration-300">
                     <CardContent className="p-4 sm:p-5 lg:p-6">
                       <div className="flex items-start justify-between">
                         <div className="flex-1 min-w-0">
@@ -573,7 +573,7 @@ export default function TasksPage() {
                           
                           <div className="ml-6 space-y-2 sm:space-y-3 text-sm sm:text-base">
                             <div className="flex items-start space-x-2">
-                              <span className="text-gray-400 min-w-0 flex-shrink-0">Description:</span>
+                              <span className="text-white min-w-0 flex-shrink-0">Description:</span>
                               <span className="text-gray-200 flex-1 break-words">
                                 {task.description.split(' ').map((word, index) => (
                                   <span key={index} className='break-all'>
@@ -584,7 +584,7 @@ export default function TasksPage() {
                             </div>
                             
                             <div className="flex items-center space-x-2">
-                              <span className="text-gray-400">Status:</span>
+                              <span className="text-white">Status:</span>
                               <div className="flex items-center space-x-1">
                                 {task.status === 'in-progress' ? (
                                   <>
@@ -601,7 +601,7 @@ export default function TasksPage() {
                             </div>
                             
                             <div className="flex items-center space-x-2">
-                              <span className="text-gray-400">Last updated:</span>
+                              <span className="text-white">Last updated:</span>
                               <span className="text-gray-200">{getTimeAgo(task.updatedAt)}</span>
                             </div>
                           </div>
@@ -634,7 +634,7 @@ export default function TasksPage() {
                               </AlertDialogHeader>
                               <AlertDialogFooter>
                                 <AlertDialogCancel onClick={() => setDeleteDialogOpen(false)}>Cancel</AlertDialogCancel>
-                                <AlertDialogAction onClick={confirmDelete} disabled={deleting} className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white">
+                                <AlertDialogAction onClick={confirmDelete} disabled={deleting} className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-700 hover:to-red-800 text-white">
                                   {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : "Delete"}
                                 </AlertDialogAction>
                               </AlertDialogFooter>

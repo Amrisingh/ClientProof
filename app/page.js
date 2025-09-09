@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
 import { Card, CardContent } from '@/components/ui/card';
 import { CheckCircle, Paperclip, MessageCircle, Brain, Calendar, Clock, TrendingUp, DollarSign, Globe } from 'lucide-react';
+import { rob } from './fonts';
 
 export default function Home() {
   const router = useRouter();
@@ -65,11 +66,11 @@ export default function Home() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="space-y-6 sm:space-y-8">
             <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold leading-tight">
-              <span className="text-white">
+              <span className={` ${rob.className} text-white`}>
                 Client updates
               </span>
               <br />
-              <span className="text-white">
+              <span className={` ${rob.className} text-white`}>
                 simplified.
               </span>
             </h1>
@@ -99,7 +100,7 @@ export default function Home() {
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-4 px-4">
               Features Highlight
             </h2>
-            <p className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto px-4">
+            <p className="text-gray-100 text-base sm:text-lg max-w-2xl mx-auto px-4">
               Everything you need to keep your clients informed and engaged
             </p>
           </div>
@@ -131,7 +132,7 @@ export default function Home() {
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-4 px-4">
               Why Choose Us
             </h2>
-            <p className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto px-4">
+            <p className="text-gray-100 text-base sm:text-lg max-w-2xl mx-auto px-4">
               Join thousands of freelancers and agencies who&apos;ve transformed their client relationships
             </p>
           </div>

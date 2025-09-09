@@ -35,6 +35,7 @@ import {
 import toast, { Toaster } from 'react-hot-toast';
 import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
 import { AnimatePresence, motion } from "framer-motion";
+import { pjs, rob } from '../fonts';
 
 export default function Dashboard() {
   const { user } = useUser();
@@ -250,7 +251,7 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#1a1a41] via-[#16132f] to-[#1a1a41] flex items-center justify-center">
         <div className="flex items-center space-x-2 text-white">
           <Loader2 className="w-6 h-6 animate-spin" />
           <span>Loading...</span>
@@ -269,16 +270,16 @@ export default function Dashboard() {
             <h1 className="text-2xl sm:text-3xl font-bold text-white">
               Welcome back, {user?.firstName || 'User'}!
             </h1>
-            <p className="text-gray-400 mt-1 sm:mt-2 text-sm sm:text-base">
+            <p className="text-gray-100 mt-1 sm:mt-2 text-sm sm:text-base">
               Here&apos;s what&apos;s happening with your projects today.
             </p>
           </div>
           <div className="flex items-center space-x-2 sm:space-x-4 w-full sm:w-auto">
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
-                <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 flex-1 sm:flex-none text-sm sm:text-base" disabled={saving}>
+                <Button className={`  bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 flex-1 sm:flex-none text-sm sm:text-base`} disabled={saving}>
                   <Plus className="w-4 h-4 mr-1 sm:mr-2" />
-                  <span className="hidden sm:inline">New Project</span>
+                  <span className={`hidden sm:inline ${rob.className}`}>New Project</span>
                   <span className="sm:hidden">New</span>
                 </Button>
               </DialogTrigger>
@@ -327,7 +328,7 @@ export default function Dashboard() {
                     <Button 
                       type="button" 
                       onClick={() => setIsDialogOpen(false)}
-                      className="bg-transparent border border-gray-600 text-gray-200 hover:bg-[#151b26] hover:text-white rounded-md px-5 py-2 text-base min-w-[96px] transition-colors flex items-center justify-center w-full sm:w-auto"
+                      className="bg-transparent border border-gray-600 text-gray-200 hover:bg-gray-100 hover:text-black rounded-md px-5 py-2 text-base min-w-[96px] transition-colors flex items-center justify-center w-full sm:w-auto"
                     >
                       Cancel
                     </Button>
@@ -435,7 +436,7 @@ export default function Dashboard() {
                         setEditingProject(null);
                         setFormData({ clientName: '', projectName: '', clientEmail: '' });
                       }}
-                      className="bg-transparent border border-gray-600 text-gray-200 hover:bg-[#151b26] hover:text-white rounded-md px-5 py-2 text-base min-w-[96px] transition-colors flex items-center justify-center w-full sm:w-auto"
+                      className="bg-transparent border border-gray-600 text-gray-200 hover:bg-gray-100 hover:text-black rounded-md px-5 py-2 text-base min-w-[96px] transition-colors flex items-center justify-center w-full sm:w-auto"
                     >
                       Cancel
                     </Button>
@@ -454,26 +455,26 @@ export default function Dashboard() {
         </div>
 
         {/* Search and Filter Section */}
-        <div className="bg-[#23235b]/90 border border-gray-600 rounded-lg p-4 sm:p-6 mb-6 sm:mb-8 backdrop-blur-sm">
+        <div className= " bg-gradient-to-tr from-[#17173f] via-[#1b1741] to-[#111136] border border-cyan-900 rounded-lg p-4 sm:p-6 mb-6 sm:mb-8 backdrop-blur-sm">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center ">
             {/* Search Bar */}
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-300 w-4 h-4" />
               <Input
                 placeholder="Search projects..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="bg-[#151b26] border-gray-600 text-white pl-10 text-sm sm:text-base w-full placeholder:text-gray-400"
+                className="bg-[#13112b] border-gray-600 text-white pl-10 text-sm sm:text-base w-full placeholder:text-gray-400"
               />
             </div>
             
             {/* Filter Dropdown */}
             <div className="relative">
-              <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4 z-10" />
+              <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-100 w-4 h-4 z-10" />
               <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger className="bg-[#151b26] border-gray-600 text-white text-sm sm:text-base w-full pl-10">
+                <SelectTrigger className="bg-[#13112b] border-gray-600 text-white text-sm sm:text-base w-full pl-10">
                   <SelectValue>
-                    <div className="flex items-center space-x-2">
+                    <div className="flex items-center space-x-2 ">
                       {statusFilter === 'all' ? (
                         <>
                           <div className="w-4 h-4 rounded-full bg-gradient-to-r from-blue-500 to-green-500" />
@@ -493,7 +494,7 @@ export default function Dashboard() {
                     </div>
                   </SelectValue>
                 </SelectTrigger>
-                <SelectContent className="bg-gray-800 border-gray-600">
+                <SelectContent className="bg-gray-900 border-gray-600">
                   <SelectItem value="all" className="text-white hover:bg-gray-700">
                     <div className="flex items-center space-x-2">
                       <div className="w-4 h-4 rounded-full bg-gradient-to-r from-blue-500 to-green-500" />
@@ -520,14 +521,14 @@ export default function Dashboard() {
             <div className="flex items-center justify-center lg:justify-end gap-8 text-sm sm:text-base pr-8">
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-blue-500" />
-                <span className="text-gray-400">Active:</span>
+                <span className="text-gray-100">Active:</span>
                 <span className="text-white font-semibold">
                   {projects.filter(p => p.status === 'active').length}
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-green-500" />
-                <span className="text-gray-400">Completed:</span>
+                <span className="text-gray-100">Completed:</span>
                 <span className="text-white font-semibold">
                   {projects.filter(p => p.status === 'completed').length}
                 </span>
@@ -545,7 +546,7 @@ export default function Dashboard() {
                 <h3 className="text-lg sm:text-xl font-semibold text-white mb-2">
                   {projects.length === 0 ? 'Create Your First Project' : 'No Projects Found'}
                 </h3>
-                <p className="text-gray-400 mb-3 sm:mb-4 text-sm sm:text-base">
+                <p className="text-gray-100 mb-3 sm:mb-4 text-sm sm:text-base">
                   {projects.length === 0 
                     ? 'Get started by creating a new project for your client' 
                     : 'Try adjusting your search or filter criteria'
@@ -564,7 +565,7 @@ export default function Dashboard() {
               </div>
             </CardContent>
           </Card>
-        ) : (
+          ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             <AnimatePresence initial={false}>
               {filteredProjects.map((project) => (
@@ -577,12 +578,12 @@ export default function Dashboard() {
                   layout
                   style={{ width: '100%' }}
                 >
-                  <Card className="bg-[#23235b]/90 border border-gray-600 transition-all duration-300 relative overflow-hidden">
+                  <Card className="bg-[#100c36] border border-gray-600 transition-all duration-300 relative overflow-hidden">
                     <CardHeader className="pb-2 sm:pb-3">
                       <div className="flex items-start justify-between">
                         <div className="flex-1 min-w-0">
                           <CardTitle className="text-white text-base sm:text-lg truncate">{project.projectName}</CardTitle>
-                          <p className="text-gray-400 text-sm sm:text-base truncate">{project.clientName}</p>
+                          <p className="text-gray-100 text-sm sm:text-base truncate">{project.clientName}</p>
                         </div>
                         <div className="flex items-center space-x-3 ml-2 flex-shrink-0">
                           <Button
@@ -597,7 +598,7 @@ export default function Dashboard() {
                               <Button
                                 onClick={() => handleDeleteClick(project)}
                                 size="sm"
-                                className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 p-1.5 h-7 w-7"
+                                className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-700 hover:to-red-800 p-1.5 h-7 w-7"
                               >
                                 <Trash2 className="w-3 h-3" />
                               </Button>
@@ -611,7 +612,7 @@ export default function Dashboard() {
                               </AlertDialogHeader>
                               <AlertDialogFooter>
                                 <AlertDialogCancel onClick={() => setDeleteDialogOpen(false)}>Cancel</AlertDialogCancel>
-                                <AlertDialogAction onClick={confirmDelete} disabled={deleting} className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white">
+                                <AlertDialogAction onClick={confirmDelete} disabled={deleting} className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-700 hover:to-red-800 text-white">
                                   {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : "Delete"}
                                 </AlertDialogAction>
                               </AlertDialogFooter>
@@ -623,7 +624,7 @@ export default function Dashboard() {
                     <CardContent className="space-y-3 sm:space-y-4">
                       {/* Status Display */}
                       <div className="flex justify-between text-xs sm:text-sm">
-                        <span className="text-gray-400">Status:</span>
+                        <span className="text-gray-100">Status:</span>
                         <div className="flex items-center space-x-1">
                           {project.status === 'active' ? (
                             <>
@@ -641,11 +642,11 @@ export default function Dashboard() {
                       
                       <div className="space-y-1 sm:space-y-2 text-xs sm:text-sm">
                         <div className="flex justify-between">
-                          <span className="text-gray-400">Created:</span>
+                          <span className="text-gray-100">Created:</span>
                           <span className="text-gray-300 text-right">{formatDate(project.createdAt)}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-gray-400">Updated:</span>
+                          <span className="text-gray-100">Updated:</span>
                           <span className="text-gray-300 text-right">{formatDate(project.updatedAt)}</span>
                         </div>
                       </div>
@@ -671,7 +672,7 @@ export default function Dashboard() {
                           </Button>
                           <Button
                             onClick={() => window.location.href = `/dashboard/features/${project._id}`}
-                            className="bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 text-xs sm:text-sm"
+                            className="bg-gradient-to-l from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-700 hover:via-teal-700 hover:to-emerald-700 text-xs sm:text-sm"
                           >
                             <FileText className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
                             <span className="hidden sm:inline">Open</span>

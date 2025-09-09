@@ -108,7 +108,7 @@ function AlertDialogAction({
   return (
     <AlertDialogPrimitive.Action
       className={cn(
-        "bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white rounded-md px-5 py-2 text-base min-w-[96px] transition-colors flex items-center justify-center",
+        "bg-gradient-to-r from-red-500 to-red-600 hover:from-red-700 hover:to-red-700 text-white rounded-md px-5 py-2 text-base min-w-[96px] transition-colors flex items-center justify-center",
         className
       )}
       {...props} />
@@ -122,7 +122,7 @@ function AlertDialogCancel({
   return (
     <AlertDialogPrimitive.Cancel
       className={cn(
-        "bg-transparent border border-gray-600 text-gray-200 hover:bg-gray-800 hover:text-white rounded-md px-5 py-2 text-base min-w-[96px] transition-colors flex items-center justify-center",
+        "bg-transparent border border-gray-600 text-gray-200 hover:bg-gray-100 hover:text-black rounded-md px-5 py-2 text-base min-w-[96px] transition-colors flex items-center justify-center",
         className
       )}
       {...props} />

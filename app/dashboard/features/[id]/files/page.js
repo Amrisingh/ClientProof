@@ -265,7 +265,7 @@ export default function FilesPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#1d1d4b] via-[#1a1736] to-[#1f1f50] flex items-center justify-center">
         <div className="flex items-center space-x-2 text-white">
           <Loader2 className="w-6 h-6 animate-spin" />
           <span>Loading...</span>
@@ -275,7 +275,7 @@ export default function FilesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-[#1d1d4b] via-[#1a1736] to-[#1f1f50]">
       <Toaster position="top-right" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
@@ -287,7 +287,7 @@ export default function FilesPage() {
                 Shared Files
               </h1>
             </div>
-            <p className="text-gray-400 text-base sm:text-lg lg:text-xl">
+            <p className="text-gray-100 text-base sm:text-lg lg:text-xl">
               {project?.projectName} - {project?.clientName}
             </p>
           </div>
@@ -370,7 +370,7 @@ export default function FilesPage() {
                   <Button 
                     type="button" 
                     onClick={() => setIsDialogOpen(false)}
-                    className="bg-transparent border border-gray-600 text-gray-200 hover:bg-[#151b26] hover:text-white rounded-md px-5 py-2 text-base min-w-[96px] transition-colors flex items-center justify-center w-full sm:w-auto"
+                    className="bg-transparent border border-gray-600 text-gray-200 hover:bg-white hover:text-black rounded-md px-5 py-2 text-base min-w-[96px] transition-colors flex items-center justify-center w-full sm:w-auto"
                   >
                     Cancel
                   </Button>
@@ -408,7 +408,7 @@ export default function FilesPage() {
                   <Button 
                     type="button" 
                     onClick={() => setIsEditDialogOpen(false)}
-                    className="bg-transparent border border-gray-600 text-gray-200 hover:bg-[#151b26] hover:text-white rounded-md px-5 py-2 text-base min-w-[96px] transition-colors flex items-center justify-center w-full sm:w-auto"
+                    className="bg-transparent border border-gray-600 text-gray-200 hover:bg-white hover:text-black rounded-md px-5 py-2 text-base min-w-[96px] transition-colors flex items-center justify-center w-full sm:w-auto"
                   >
                     Cancel
                   </Button>
@@ -426,11 +426,11 @@ export default function FilesPage() {
         </div>
 
         {/* Search and Sort Section */}
-        <div className="bg-[#23235b]/90 border border-gray-600 rounded-lg p-4 sm:p-6 mb-6 sm:mb-8 backdrop-blur-sm max-w-5xl mx-auto">
+        <div className="bg-gradient-to-br from-[#141449] via-[#191544] to-[#11113f] border border-cyan-900 rounded-lg p-4 sm:p-6 mb-6 sm:mb-8 backdrop-blur-sm max-w-5xl mx-auto">
            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             {/* Search Bar */}
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-100 w-4 h-4" />
               <Input
                 placeholder="Search files or links..."
                 value={searchQuery}
@@ -444,7 +444,7 @@ export default function FilesPage() {
                 <SelectTrigger className="bg-[#151b26] border-gray-600 text-white text-sm sm:text-base w-40">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-gray-800 border-gray-600">
+                <SelectContent className="bg-gray-900 border-gray-600">
                   <SelectItem value="newest" className="text-white hover:bg-gray-700">Newest</SelectItem>
                   <SelectItem value="oldest" className="text-white hover:bg-gray-700">Oldest</SelectItem>
                 </SelectContent>
@@ -464,7 +464,7 @@ export default function FilesPage() {
                     <h3 className="text-lg sm:text-xl font-semibold text-white mb-2">
                       Upload Your First File
                     </h3>
-                    <p className="text-gray-400 mb-3 sm:mb-4 text-sm sm:text-base">
+                    <p className="text-gray-100 mb-3 sm:mb-4 text-sm sm:text-base">
                       Get started by uploading a file or sharing a link for this project
                     </p>
                     <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
@@ -482,7 +482,7 @@ export default function FilesPage() {
                     <h3 className="text-lg sm:text-xl font-semibold text-white mb-2">
                       No Files
                     </h3>
-                    <p className="text-gray-400 mb-3 sm:mb-4 text-sm sm:text-base">
+                    <p className="text-gray-100 mb-3 sm:mb-4 text-sm sm:text-base">
                       Try adjusting your search or filter criteria
                     </p>
                   </>
@@ -503,7 +503,7 @@ export default function FilesPage() {
                   layout
                   style={{ width: '100%' }}
                 >
-                  <Card className="bg-[#23235b]/90 border border-gray-600 backdrop-blur-sm transition-all duration-300">
+                  <Card className="bg-gradient-to-br from-[#171752] via-[#1c1542b6] to-[#121142] border border-gray-600 backdrop-blur-sm transition-all duration-300">
                     <CardContent className="p-4 sm:p-5 lg:p-6">
                       <div className="flex items-start justify-between">
                         <div className="flex-1 min-w-0">
@@ -521,19 +521,19 @@ export default function FilesPage() {
                           </div>
                           <div className="ml-6 space-y-2 sm:space-y-3 text-sm sm:text-base">
                             <div className="flex items-start space-x-2">
-                              <span className="text-gray-400 min-w-0 flex-shrink-0">Description:</span>
+                              <span className="text-gray-100 min-w-0 flex-shrink-0">Description:</span>
                               <span className="text-gray-200 flex-1 break-words">
                                 {file.description || <span className="italic text-gray-500">No description</span>}
                               </span>
                             </div>
                             <div className="flex items-center space-x-2">
-                              <span className="text-gray-400">Type:</span>
+                              <span className="text-gray-100">Type:</span>
                               <span className={file.type === "file" ? "text-blue-400" : "text-cyan-400"}>
                                 {file.type === "file" ? "File" : "Link"}
                               </span>
                             </div>
                             <div className="flex items-center space-x-2">
-                              <span className="text-gray-400">Uploaded:</span>
+                              <span className="text-gray-100">Uploaded:</span>
                               <span className="text-gray-200">{getTimeAgo(file.createdAt)}</span>
                             </div>
                           </div>

@@ -1,9 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
@@ -44,6 +45,8 @@
 }
 
 :root {
+  --font-pjs: 'Plus Jakarta Sans';
+  --fonts-rob: 'Roboto';
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -123,6 +126,14 @@
   html {
     @apply overflow-x-hidden;
   }
+  h1, h2, h3, h4, h5, h6, div, a{
+    font-family: var(--fonts-rob);
+    font-weight: 400;
+  }
+  p, span, input{
+    font-family: var(--font-pjs);
+    font-weight: 300 ;
+  }
 }
 
 .dark-gradient-bg {
@@ -146,9 +157,10 @@
 }
 
 .glass-effect {
-  background: rgba(30, 27, 75, 0.7);
+  background: linear-gradient(120deg, rgba(25, 25, 26, 0.63), rgba(27, 24, 68, 0.705), rgba(24, 24, 36, 0.63), rgba(29, 24, 68, 0.705), rgba(17, 17, 17, 0.63));
   backdrop-filter: blur(20px);
   border: 1px solid rgba(139, 92, 246, 0.2);
 }
+
 
 
